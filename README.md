@@ -1,5 +1,7 @@
 # Nexus AI — Agentic RAG Knowledge Assistant
 
+[![Nexus AI CI](https://github.com/Kaviyashini123/AI-Knowledge-Assistant/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Kaviyashini123/AI-Knowledge-Assistant/actions/workflows/ci.yml)
+
 A full-stack AI knowledge workspace that combines document-grounded question answering, automatic intent routing, adaptive retrieval, persistent conversation memory, and real-time response streaming.
 
 Instead of sending every question to an LLM in the same way, Nexus AI selects the appropriate workflow, checks retrieved evidence, and attempts a focused recovery when the available document context is incomplete. It also makes the agent's decisions visible through an inspection workspace.
