@@ -8,6 +8,20 @@ Instead of sending every question to an LLM in the same way, Nexus AI selects th
 
 [Architecture](docs/architecture.md) · [API reference](docs/api.md) · [Testing and evaluation](docs/evaluation.md)
 
+## Application preview
+
+![Nexus AI welcome screen in dark mode, with Agentic RAG and memory enabled.](docs/screenshots/01-welcome.webp)
+
+**Document-grounded Q&A** — answers include inline citations and retrieved source documents.
+
+![Document Q&A response about deep learning with retrieved sources.](docs/screenshots/07-document-qa.webp)
+
+**Adaptive recovery diagnostics** — inspect query rewriting, additional searches, final evidence status and actual execution metadata.
+
+![Agent Insights showing an adaptive recovery and execution overview.](docs/screenshots/10-adaptive-recovery.webp)
+
+[Explore the full screenshot gallery →](docs/screenshots/README.md)
+
 ## Project highlights
 
 | 258 automated tests | 95% backend statement coverage | 100% Hit Rate@3 |
