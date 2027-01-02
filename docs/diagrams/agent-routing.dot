@@ -1,0 +1,27 @@
+digraph Routing {
+  graph [rankdir=TB, bgcolor="#F7F7FC", pad="0.32", nodesep="0.30", ranksep="0.52", fontname="DejaVu Sans", labelloc=t, label=<<FONT POINT-SIZE="23" COLOR="#242136"><B>Agentic RAG routing</B></FONT><BR/><FONT POINT-SIZE="14" COLOR="#5D5A70">Automatic mode · mode = auto</FONT>>, splines=polyline, dpi=144];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#D9D6E8", fillcolor="#FFFFFF", fontcolor="#242136", margin="0.17,0.12", penwidth=1.3];
+  edge [color="#85809B", fontcolor="#5D5A70", fontname="DejaVu Sans", fontsize=10, arrowsize=0.7, penwidth=1.4];
+  input [fillcolor="#6D43C9", color="#6D43C9", fontcolor="white", label=<<B>User question</B>>];
+  memory [label=<<B>Optional conversation memory</B><BR/>Load recent history and resolve context>];
+  classifier [fillcolor="#EDE7FF", color="#9D86DB", label=<<B>Intent classification</B><BR/>Fast path for simple casual messages>];
+  general [label=<<B>General chat</B><BR/>Gemini answer>];
+  list [label=<<B>List documents</B><BR/>Read ChromaDB metadata>];
+  summary [label=<<B>Document summary</B><BR/>Select document and summarize>];
+  adaptive [fillcolor="#EDE7FF", color="#9D86DB", label=<<B>Adaptive RAG</B><BR/>Retrieve, assess and recover evidence>];
+  result [label=<<B>Response preparation</B><BR/>Prompt or deterministic answer · sources>];
+  streaming [label=<<B>Stream response</B><BR/>Live status · generated text deltas>];
+  completed [fillcolor="#EBF5F3", color="#98C6B9", label=<<B>Successful completion</B><BR/>Save completed turn if memory enabled<BR/>Emit sources, metadata and done>];
+  failed [fillcolor="#FFF1E6", color="#E0B58D", label=<<B>Failure or cancellation</B><BR/>Stop response · no partial turn saved<BR/><FONT POINT-SIZE="10">Completed commits are not undone</FONT>>];
+  input -> memory -> classifier;
+  classifier -> general [label="general_chat"];
+  classifier -> list [label="list_documents"];
+  classifier -> summary [label="document_summary"];
+  classifier -> adaptive [label="knowledge_query /\ndocument_qa"];
+  general -> result; list -> result; summary -> result; adaptive -> result;
+  result -> streaming;
+  streaming -> completed [label="success"];
+  streaming -> failed [label="error / disconnect"];
+  {rank=same; general; list; summary; adaptive}
+  {rank=same; failed; completed}
+}

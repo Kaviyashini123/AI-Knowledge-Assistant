@@ -1,0 +1,32 @@
+
+# Machine Learning Fundamentals
+
+## Supervised Learning
+Supervised learning is a machine learning approach where a model learns from labeled training data. Each training example contains an input and its correct output. The model uses these examples to learn patterns and make predictions on unseen data. Classification and regression are common supervised learning tasks.
+
+## Unsupervised Learning
+Unsupervised learning uses unlabeled data to discover hidden patterns, structures, or relationships. Unlike supervised learning, it does not rely on predefined correct outputs. Clustering and dimensionality reduction are common unsupervised learning techniques.
+
+## Reinforcement Learning
+Reinforcement learning is a machine learning approach where an agent learns by interacting with an environment. The agent receives rewards or penalties based on its actions and aims to maximize its cumulative reward over time.
+
+## Classification
+Classification is a supervised learning task that predicts a discrete category or class. Examples include spam detection, disease classification, and image recognition.
+
+## Regression
+Regression is a supervised learning task that predicts continuous numerical values. Examples include house price prediction, temperature forecasting, and sales prediction.
+
+## Overfitting
+Overfitting occurs when a machine learning model learns the training data too closely, including noise and irrelevant patterns. As a result, it performs well on training data but poorly on unseen data.
+
+## Underfitting
+Underfitting occurs when a model is too simple to learn the underlying patterns in the training data. It performs poorly on both training data and unseen data.
+
+## Model Evaluation
+Machine learning models can be evaluated using different metrics. Accuracy measures the proportion of correct predictions. Precision measures how many positive predictions are actually positive. Recall measures how many actual positive cases are correctly identified. The F1-score is the harmonic mean of precision and recall.
+
+## Train-Test Split
+A train-test split divides a dataset into separate training and testing subsets. The training set is used to train the model, while the testing set evaluates how well the model generalizes to unseen data.
+
+## Cross-Validation
+Cross-validation evaluates a machine learning model by dividing the dataset into multiple folds. The model is trained and evaluated several times using different combinations of training and validation folds. This provides a more reliable estimate of model performance.

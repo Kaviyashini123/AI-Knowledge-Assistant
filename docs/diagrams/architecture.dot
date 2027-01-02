@@ -1,0 +1,32 @@
+digraph Nexus {
+  graph [rankdir=TB, bgcolor="#F7F7FC", pad="0.35", nodesep="0.40", ranksep="0.62", fontname="DejaVu Sans", labelloc=t, label=<<FONT POINT-SIZE="24" COLOR="#242136"><B>NEXUS AI</B></FONT><BR/><FONT POINT-SIZE="14" COLOR="#5D5A70">Local application architecture</FONT>>, splines=polyline, dpi=144];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#D9D6E8", fillcolor="#FFFFFF", fontcolor="#242136", margin="0.20,0.14", penwidth=1.3];
+  edge [color="#85809B", fontcolor="#5D5A70", fontname="DejaVu Sans", fontsize=10, arrowsize=0.7, penwidth=1.4];
+  browser [fillcolor="#6D43C9", color="#6D43C9", fontcolor="white", label=<<B>React + TypeScript workspace</B><BR/>Chat · Knowledge Base · Insights · Settings>];
+  proxy [label=<<B>Vite development proxy</B><BR/>Relative API paths · port 5173>];
+  api [fillcolor="#EDE7FF", color="#9D86DB", label=<<B>FastAPI</B> · port 8000<BR/>Chat + SSE · documents · conversations>];
+  ingest [label=<<B>Document management</B><BR/>Upload · extract · chunk<BR/>List · delete>];
+  agent [label=<<B>Chat orchestration</B><BR/>Automatic routing or manual mode<BR/>Adaptive RAG · streaming>];
+  state [label=<<B>Conversation memory</B><BR/>Resolve context · load history<BR/>Persist completed turns>];
+  shared [label=<<B>Shared AI + retrieval services</B><BR/>Embeddings · cache · cosine search<BR/>Prompt preparation · generation>];
+  files [shape=folder, label=<<B>uploads/</B><BR/>Original files>, fillcolor="#EBF5F3", color="#98C6B9"];
+  vector [shape=cylinder, label=<<B>ChromaDB</B><BR/>Document chunks + vectors>, fillcolor="#EBF5F3", color="#98C6B9"];
+  gemini [fillcolor="#FFF1E6", color="#E0B58D", label=<<B>Google Gemini API</B><BR/>Generation + embeddings<BR/><FONT POINT-SIZE="10">External provider</FONT>>];
+  sqlite [shape=cylinder, label=<<B>SQLite</B><BR/>Conversations + messages>, fillcolor="#EBF5F3", color="#98C6B9"];
+  browser -> proxy [label="HTTP / SSE", dir=both];
+  proxy -> api [dir=both];
+  api -> ingest [label="documents"];
+  api -> agent [label="chat / stream"];
+  api -> state [label="conversations"];
+  ingest -> agent [style=invis, weight=10];
+  agent -> state [label="memory", constraint=false, dir=both];
+  ingest -> shared [label="index / manage"];
+  agent -> shared [label="retrieve / answer"];
+  ingest -> files [label="save / delete"];
+  shared -> vector [label="index / search", dir=both];
+  shared -> gemini [label="embed / generate", dir=both];
+  state -> sqlite [dir=both];
+  {rank=same; ingest; agent; state}
+  {rank=same; files; vector; gemini; sqlite}
+  files -> vector -> gemini -> sqlite [style=invis, weight=5];
+}

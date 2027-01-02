@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --background: #101116;
+  --sidebar: #17181e;
+  --surface: #1c1d25;
+  --surface-hover: #252630;
+  --border: #30313c;
+  --text-primary: #f4f2fa;
+  --text-secondary: #a5a2b5;
+  --accent: #8b5cf6;
+  --accent-soft: #2c2343;
+  --accent-text: #c4b5fd;
+}
+
+:root[data-theme="light"] {
+  --background: #faf9fc;
+  --sidebar: #f0eef5;
+  --surface: #ffffff;
+  --surface-hover: #e9e5f0;
+  --border: #ddd9e6;
+  --text-primary: #1c1929;
+  --text-secondary: #686478;
+  --accent: #7c3aed;
+  --accent-soft: #ede9fe;
+  --accent-text: #6d28d9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+button {
+  cursor: pointer;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}

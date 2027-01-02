@@ -1,0 +1,24 @@
+
+ARTIFICIAL INTELLIGENCE
+
+Artificial Intelligence (AI) is a field of computer science that focuses on creating systems capable of performing tasks that normally require human intelligence.
+
+MACHINE LEARNING
+
+Machine Learning (ML) is a subset of Artificial Intelligence. It enables computers to learn patterns from data and improve their performance without being explicitly programmed for every task.
+
+DEEP LEARNING
+
+Deep Learning is a subset of Machine Learning that uses artificial neural networks with multiple layers to learn complex patterns from large amounts of data.
+
+NATURAL LANGUAGE PROCESSING
+
+Natural Language Processing (NLP) is a branch of AI that enables computers to understand, interpret, and generate human language.
+
+COMPUTER VISION
+
+Computer Vision is a field of AI that enables computers to interpret and understand visual information such as images and videos.
+
+RETRIEVAL AUGMENTED GENERATION
+
+Retrieval-Augmented Generation (RAG) combines information retrieval with generative AI. It retrieves relevant information from external knowledge sources and uses that information to generate context-aware responses.
